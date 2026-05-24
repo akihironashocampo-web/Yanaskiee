@@ -1,0 +1,210 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffd1dc,#ffe4ec,#fff0f5);
+overflow:hidden;
+height:100vh;
+}
+
+/* ENVELOPE SCREEN */
+.container{
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+flex-direction:column;
+}
+
+/* IMPORTANT FIX: hidden by default AFTER unlock */
+.container.hide{
+display:none;
+}
+
+.envelope{
+width:230px;
+height:150px;
+background:white;
+border-radius:18px;
+cursor:pointer;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:50px;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+animation:float 2s infinite alternate;
+}
+
+@keyframes float{
+from{transform:translateY(0)}
+to{transform:translateY(-15px)}
+}
+
+/* LETTER PAGE */
+.note{
+display:none;
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100vh;
+overflow-y:auto;
+padding:20px;
+background:rgba(255,255,255,.92);
+animation:fade .8s;
+}
+
+/* allow scroll inside letter */
+.note::-webkit-scrollbar{
+width:5px;
+}
+
+@keyframes fade{
+from{opacity:0; transform:scale(.95)}
+to{opacity:1; transform:scale(1)}
+}
+
+/* CARD LETTER */
+.card{
+background:white;
+padding:20px;
+border-radius:20px;
+margin-bottom:20px;
+box-shadow:0 8px 20px rgba(0,0,0,.12);
+}
+
+.card h2{
+margin-bottom:10px;
+color:#ff4d6d;
+}
+
+/* MUSIC DISK */
+.music-player{
+position:fixed;
+bottom:20px;
+right:20px;
+z-index:999;
+}
+
+.disk{
+width:60px;
+height:60px;
+border-radius:50%;
+background:conic-gradient(#ff4d6d,#ffb3c1,#fff,#ff4d6d);
+animation:spin 3s linear infinite;
+}
+
+@keyframes spin{
+100%{transform:rotate(360deg)}
+}
+
+/* GALLERY */
+.gallery img{
+width:100%;
+border-radius:15px;
+margin-top:15px;
+transition:0.3s ease;
+}
+
+.gallery img:active{
+transform:scale(0.97);
+}
+
+/* CAPTION */
+.caption{
+text-align:center;
+margin:10px;
+font-style:italic;
+color:#666;
+}
+
+/* ZOOM */
+#zoomBox{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.9);
+justify-content:center;
+align-items:center;
+z-index:1000;
+}
+
+#zoomBox img{
+max-width:90%;
+max-height:90%;
+border-radius:15px;
+animation:zoomIn .3s ease;
+}
+
+@keyframes zoomIn{
+from{transform:scale(0.7); opacity:0}
+to{transform:scale(1); opacity:1}
+}
+
+/* LOCK SCREEN */
+#lockScreen{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100vh;
+background:linear-gradient(135deg,#ffcad4,#ffe4ec,#fff0f5);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+.lockBox{
+background:white;
+padding:25px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+width:260px;
+}
+
+.lockBox input{
+padding:10px;
+margin-top:10px;
+border:1px solid #ccc;
+border-radius:10px;
+width:100%;
+outline:none;
+}
+
+.lockBox button{
+margin-top:10px;
+padding:10px 15px;
+border:none;
+background:#ff4d6d;
+color:white;
+border-radius:10px;
+cursor:pointer;
+}
+
+#errorMsg{
+color:red;
+margin-top:10px;
+font-size:12px;
+}
+
+/* ERROR SHAKE (IMPORTANT FOR JS) */
+.shake{
+animation:shake .4s;
+}
+
+@keyframes shake{
+0%{transform:translateX(0)}
+25%{transform:translateX(-8px)}
+50%{transform:translateX(8px)}
+75%{transform:translateX(-8px)}
+100%{transform:translateX(0)}
+}

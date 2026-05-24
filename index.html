@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>For My Wife 💌</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+/* BACKGROUND */
+body{
+background:linear-gradient(135deg,#ffcad4,#ffe5ec,#fff1f2);
+overflow:hidden;
+height:100vh;
+}
+
+/* LOCK SCREEN */
+#lockScreen{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100vh;
+background:linear-gradient(135deg,#ffd1dc,#ffe4ec,#fff0f5);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+.lockBox{
+background:white;
+padding:25px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+width:250px;
+animation:pop .3s;
+}
+
+@keyframes pop{
+from{transform:scale(.8); opacity:0}
+to{transform:scale(1); opacity:1}
+}
+
+.kitty{
+font-size:40px;
+margin-bottom:10px;
+animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+50%{transform:translateY(-6px)}
+}
+
+/* shake effect */
+.shake{
+animation:shake .4s;
+}
+
+@keyframes shake{
+0%{transform:translateX(0)}
+25%{transform:translateX(-8px)}
+50%{transform:translateX(8px)}
+75%{transform:translateX(-8px)}
+100%{transform:translateX(0)}
+}
+
+.lockBox input{
+width:100%;
+padding:10px;
+margin-top:10px;
+border-radius:10px;
+border:1px solid #ccc;
+}
+
+.lockBox button{
+margin-top:10px;
+padding:10px;
+border:none;
+background:#ff4d6d;
+color:white;
+border-radius:10px;
+cursor:pointer;
+}
+
+#errorMsg{
+color:red;
+margin-top:8px;
+font-size:12px;
+}
+
+/* ENVELOPE */
+.container{
+display:none;
+justify-content:center;
+align-items:center;
+height:100vh;
+flex-direction:column;
+}
+
+.envelope{
+width:230px;
+height:150px;
+background:white;
+border-radius:15px;
+cursor:pointer;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:50px;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+animation:float 2s infinite alternate;
+}
+
+@keyframes float{
+from{transform:translateY(0)}
+to{transform:translateY(-15px)}
+}
+
+/* LETTER */
+.note{
+display:none;
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100vh;
+overflow-y:auto;
+padding:20px;
+background:linear-gradient(#fff,#ffe4ec);
+}
+
+/* CARD */
+.card{
+background:white;
+padding:20px;
+border-radius:20px;
+margin-bottom:20px;
+box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.card h2{
+color:#ff4d6d;
+margin-bottom:10px;
+}
+
+.card p{
+line-height:1.8;
+}
+
+/* GALLERY */
+.gallery{
+text-align:center;
+}
+
+.gallery img{
+width:100%;
+border-radius:15px;
+margin-top:10px;
+}
+
+/* CAPTION */
+.caption{
+font-style:italic;
+color:#666;
+margin-bottom:15px;
+}
+
+/* MUSIC */
+.music-player{
+position:fixed;
+bottom:20px;
+right:20px;
+z-index:999;
+}
+
+.disk{
+width:55px;
+height:55px;
+border-radius:50%;
+background:conic-gradient(#ff4d6d,#ffb3c1,#fff,#ff4d6d);
+animation:spin 3s linear infinite;
+}
+
+@keyframes spin{
+100%{transform:rotate(360deg);}
+}
+
+/* GOODBYE */
+.goodbye{
+text-align:center;
+padding:20px;
+font-size:18px;
+color:#ff4d6d;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 🔐 LOCK SCREEN -->
+<div id="lockScreen">
+
+<div class="lockBox" id="box">
+
+<div class="kitty">🎀🐱</div>
+
+<h2>Enter Password 💗</h2>
+
+<input type="password" id="passwordInput" placeholder="Enter password">
+
+<button onclick="checkPassword()">Unlock</button>
+
+<p id="errorMsg"></p>
+
+</div>
+
+</div>
+
+<!-- 💌 ENVELOPE -->
+<div class="container">
+
+<div class="envelope" onclick="openLetter()">💌</div>
+<p>tap me, wifey</p>
+
+</div>
+
+<!-- 💌 LETTER -->
+<div class="note" id="letter">
+
+<div class="card">
+<h2>My Paulola 🤍</h2>
+<p>
+my Paulola, baby, love, I really want to say this properly because I genuinely can't stay calm habang hindi po tayo okay. hindi ako sanay sa feeling na matutulog tayong may misunderstanding... na may sama ng loob sa isa’t isa especially when I know na ako yung may dahilan kung bakit tayo umabot sa ganito and I know nasabi ko na yung reason kung bakit ako nawala but I don't want it to sound like I'm just making excuses, I just want you to understand din po where I was coming from kasi I know na hindi lang naman about sa reason yung problem dito baby e, but also about how it made you feel—HOW I MADE YOU FEEL habang wala ako and honestly if I were in your situation baka ganon din nga maramdaman ko e kaya naiintindihan ko rin kung bakit ayaw mo po akong kausapin ATM...
+
+but before all the apologies, I wnat you to know that I'm really thankful because despite everything nandito ka pa rin po especially after everything we've been through these past few days, all the misunderstandings, tampuhan, random arguments, and asaran natin na nababanas ka wala nandito ka pa rin and I appreciate that more than you probably realize:) kaya siguro hindi rin ako mapakali/makatulog kapag hindi tayo okay because you became someone really important to me... hindi ka lang basta nakakausap ko araw-araw (asawa) because somewhere along the way amhhhh cringe to say this but I'll say it anyway amhhhh... you became part of my routine..part of my peace and part of the little things I look forward to everyday.. every single day. ikaw yung gusto kong sabihan ng random thoughts ko kahit minsan wala namang sense. HAHAHHAHAHAHHAHAHHAHAHHA  ikaw yung gusto kong kakwentuhan tungkol sa araw ko/natin kahit simpleng bagay lang because talking to you just feels different for me (msis ko 'yan e), ikaw din yung sumbungan ko palagi and comfort ko as always:)
+
+I'll never forget this, I'll say it again, baby PLEASE STOP BEING TOO HARD ON YOURSELF because I know minsan ay hindi MOST OF TGE TIME kinocompare mo yung sarili mo sa iba and I honestly wish you could see yourself the way I see you... because you really DON'T NEED TO COMPETE with anyone just to be enough po. hindi mo talaga kailangan maging katulad ng iba baby para piliin kita because what makes you special is literally the fact na ikaw KA po. IT'S YOU. IT'S JULIANA. PAULA. SEQUITA. kung pupwede lang talagang ipahiram ang mga mata ko probably you'd see yourself the way you care, the way you understand people, the way you stay genuine kahit ang sama na ng ginawa sa'yo and yung even the little things about you na baka hindi mo napapansin are the same things that make me appreciate you more..ang cute mo kapag nagpapalambing/pabebe ka kahit minsan ayaw mo pang aminin e. HAHHAHAHAHHAHAHAHHAHAH ang kulit mo in a way na hindi nakakasawa and honestly minsan naiisip ko pa nga na sa ilang bagay mas emotionally mature ka pa kaysa sa akin because when things get hard ikaw pa minsan yung mas marunong umintindi e:))
+
+perhaps, that's also why I feel bad about what happened because the last thing I want is for you to feel neglected or feel like kaya kitang iwan in the middle of misunderstanding natin because that's never what I wanted to make you feel talaga lovie, nagtampo rin ako that time and instead of communicating properly nawala po ako which I now realize was wrong talaga because if someone is important to you then they deserve reassurance and communication diba? especially kapag pareho kayong emotional kaya I'm really sorry for handling things that way because you honestly deserve better than silence from me when things get hard. 🥹
+
+I miss you so much and I don't think you fully understand how restless I get kapag hindi tayo okay lala walang tulugan. namimiss ko na agad yung love love natin, yung pagiging makulit mo lala, your presence alone because talking to you became one of the most comforting parts of my day. 🥹🙏🏻 even yung lambingan natin lala favorite part ko 'yan sa pagmamahalan natin:))) and I'm not saying all of this para mapressure ka na maging okay agad us or patawarin ako instantly.I know feelings don't work that way I just really need you to know that every word I'm saying here is genuine and coming from me honestly because I CARE ABOUT YOU so much and namimiss na talaga kita baby:((( mahal na mahal kita, Juliana.. iloveyousomuchhh, my wife:((
+</p>
+</div>
+
+<!-- 📸 CAROUSEL -->
+<div class="card gallery">
+
+<h2>My Beautiful Wife 📸</h2>
+
+<img id="storyImage" src="Love2.jpg">
+
+<div class="caption" id="caption">
+You're so sexy here love 🔥
+</div>
+
+</div>
+
+<!-- 💌 GOODBYE -->
+<div class="card goodbye">
+Thank you for reading my letter...  
+I will always choose you.  
+</div>
+
+</div>
+
+<!-- 🎵 MUSIC -->
+<div class="music-player">
+<div class="disk"></div>
+
+<audio id="music" loop>
+<source src="Aphrodite.mp3">
+</audio>
+</div>
+
+<script>
+
+/* PASSWORD */
+function checkPassword(){
+
+const input = document.getElementById("passwordInput").value;
+const box = document.getElementById("box");
+
+if(input === "JuliaNash"){
+
+document.getElementById("lockScreen").style.display = "none";
+document.querySelector(".container").style.display = "flex";
+
+}else{
+
+document.getElementById("errorMsg").innerText = "Wrong password 😭";
+box.classList.add("shake");
+
+setTimeout(()=>{
+box.classList.remove("shake");
+},400);
+
+}
+
+}
+
+/* OPEN LETTER */
+function openLetter(){
+
+document.querySelector(".container").style.display="none";
+document.getElementById("letter").style.display="block";
+
+/* MUSIC */
+const music = document.getElementById("music");
+music.play().catch(()=>{});
+
+}
+
+/* CAROUSEL */
+const slides = [
+{
+img:"Love2.jpg",
+cap:"You're so sexy here love 🔥"
+},
+{
+img:"Love1.jpg",
+cap:"wife, this is your own Loppyyy 🤍"
+},
+{
+img:"love3.jpg",
+cap:"I love little Yana so baddd and I can't wait to have our own little Yana soonnn 🤍"
+}
+];
+
+let i = 0;
+
+setInterval(()=>{
+
+const img = document.getElementById("storyImage");
+const cap = document.getElementById("caption");
+
+if(!img || !cap) return;
+
+img.src = slides[i].img;
+cap.innerText = slides[i].cap;
+
+i++;
+if(i >= slides.length) i = 0;
+
+},3000);
+
+</script>
+
+</body>
+</html>
